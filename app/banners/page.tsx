@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { useAdminStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
+import Link from 'next/link';
 
 export default function BannersPage() {
   const { banners } = useAdminStore();
@@ -27,10 +28,12 @@ export default function BannersPage() {
           <h1 className="text-3xl font-bold text-white tracking-tight">Website Banners</h1>
           <p className="text-zinc-500 font-medium">Manage your storefront hero sections and promotions.</p>
         </div>
-        <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 font-bold">
-          <Plus className="w-5 h-5 mr-1.5" />
-          Add New Banner
-        </Button>
+        <Link href="/banners/new">
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 font-bold">
+            <Plus className="w-5 h-5 mr-1.5" />
+            Add New Banner
+          </Button>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 gap-8">
@@ -94,15 +97,17 @@ export default function BannersPage() {
         ))}
         
         {/* Upload Placeholder */}
-        <div className="border-2 border-dashed border-white/5 rounded-2xl h-64 flex flex-col items-center justify-center gap-4 hover:border-blue-500/30 hover:bg-blue-600/5 transition-all text-zinc-600 hover:text-blue-400 group cursor-pointer">
-          <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center group-hover:bg-blue-600/20 transition-all border border-white/5">
-            <ImageIcon className="w-8 h-8" />
+        <Link href="/banners/new" className="block">
+          <div className="border-2 border-dashed border-white/5 rounded-2xl h-64 flex flex-col items-center justify-center gap-4 hover:border-blue-500/30 hover:bg-blue-600/5 transition-all text-zinc-600 hover:text-blue-400 group cursor-pointer">
+            <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center group-hover:bg-blue-600/20 transition-all border border-white/5">
+              <ImageIcon className="w-8 h-8" />
+            </div>
+            <div className="text-center">
+              <p className="text-sm font-black uppercase tracking-widest">Click to upload new banner</p>
+              <p className="text-[10px] font-bold text-zinc-500 uppercase mt-1">Recommended size: 1920x600 px</p>
+            </div>
           </div>
-          <div className="text-center">
-            <p className="text-sm font-black uppercase tracking-widest">Click to upload new banner</p>
-            <p className="text-[10px] font-bold text-zinc-500 uppercase mt-1">Recommended size: 1920x600 px</p>
-          </div>
-        </div>
+        </Link>
       </div>
     </div>
   );

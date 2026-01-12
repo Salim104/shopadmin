@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useAdminStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import Link from 'next/link';
 
 export default function CouponsPage() {
   const { coupons } = useAdminStore();
@@ -28,10 +29,12 @@ export default function CouponsPage() {
           <h1 className="text-3xl font-bold text-white tracking-tight">Coupon Management</h1>
           <p className="text-zinc-500 font-medium">Create and manage discount codes for your customers.</p>
         </div>
-        <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 px-6 font-bold h-12">
-          <Plus className="w-5 h-5 mr-2" />
-          Create Coupon
-        </Button>
+        <Link href="/coupons/new">
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 px-6 font-bold h-12">
+            <Plus className="w-5 h-5 mr-2" />
+            Create Coupon
+          </Button>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">

@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useAdminStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import Link from 'next/link';
 
 export default function ProductsPage() {
   const { products } = useAdminStore();
@@ -29,10 +30,12 @@ export default function ProductsPage() {
           <h1 className="text-3xl font-bold text-white tracking-tight">Products Catalog</h1>
           <p className="text-zinc-500 font-medium">Manage your inventory, pricing, and product details.</p>
         </div>
-        <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20">
-          <Plus className="w-4 h-4 mr-2" />
-          Add New Product
-        </Button>
+        <Link href="/products/new">
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20">
+            <Plus className="w-4 h-4 mr-2" />
+            Add New Product
+          </Button>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">

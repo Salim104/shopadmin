@@ -20,6 +20,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { useAdminStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import Link from 'next/link';
 
 export default function UsersPage() {
   const { users } = useAdminStore();
@@ -31,10 +32,12 @@ export default function UsersPage() {
           <h1 className="text-3xl font-bold text-white tracking-tight">User Management</h1>
           <p className="text-zinc-500 font-medium">Manage your store administrators and customers.</p>
         </div>
-        <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20">
-          <Plus className="w-4 h-4 mr-2" />
-          Add New User
-        </Button>
+        <Link href="/users/new">
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20">
+            <Plus className="w-4 h-4 mr-2" />
+            Add New User
+          </Button>
+        </Link>
       </div>
 
       <div className="flex items-center gap-4">

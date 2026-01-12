@@ -24,10 +24,12 @@ export default function CategoriesPage() {
           <h1 className="text-3xl font-bold text-white tracking-tight">Categories</h1>
           <p className="text-zinc-500 font-medium">Organize your products into collections.</p>
         </div>
-        <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20">
-          <Plus className="w-4 h-4 mr-2" />
-          Create New Category
-        </Button>
+        <Link href="/categories/new">
+          <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20">
+            <Plus className="w-4 h-4 mr-2" />
+            Create New Category
+          </Button>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -66,12 +68,14 @@ export default function CategoriesPage() {
         ))}
         
         {/* Add New Placeholder */}
-        <button className="aspect-[16/9] md:aspect-auto border-2 border-dashed border-white/5 rounded-xl flex flex-col items-center justify-center gap-4 hover:border-blue-500/30 hover:bg-blue-600/5 transition-all text-zinc-600 hover:text-blue-400 group">
-          <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-blue-600/20 transition-all">
-            <Plus className="w-6 h-6" />
-          </div>
-          <span className="text-sm font-bold uppercase tracking-widest">New Category</span>
-        </button>
+        <Link href="/categories/new" className="block">
+          <button className="w-full aspect-[16/9] md:aspect-auto h-full border-2 border-dashed border-white/5 rounded-xl flex flex-col items-center justify-center gap-4 hover:border-blue-500/30 hover:bg-blue-600/5 transition-all text-zinc-600 hover:text-blue-400 group">
+            <div className="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-blue-600/20 transition-all">
+              <Plus className="w-6 h-6" />
+            </div>
+            <span className="text-sm font-bold uppercase tracking-widest">New Category</span>
+          </button>
+        </Link>
       </div>
     </div>
   );
