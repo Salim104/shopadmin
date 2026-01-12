@@ -1,0 +1,114 @@
+"use client";
+
+import React from 'react';
+import { 
+  Ticket,
+  Plus,
+  MoreVertical,
+  Search,
+  Calendar,
+  Zap,
+  Tag
+} from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { useAdminStore } from "@/lib/store";
+import { cn } from "@/lib/utils";
+
+export default function CouponsPage() {
+  const { coupons } = useAdminStore();
+
+  return (
+    <div className="space-y-8 animate-in fade-in duration-500">
+      <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-3xl font-bold text-white tracking-tight">Coupon Management</h1>
+          <p className="text-zinc-500 font-medium">Create and manage discount codes for your customers.</p>
+        </div>
+        <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 px-6 font-bold h-12">
+          <Plus className="w-5 h-5 mr-2" />
+          Create Coupon
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="relative col-span-2 group">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500" />
+          <Input 
+            placeholder="Search coupon codes..." 
+            className="h-12 pl-12 bg-[#0d121f] border-white/5 text-zinc-300 focus-visible:ring-blue-500/30 font-medium"
+          />
+        </div>
+        <Button variant="outline" className="h-12 border-white/5 bg-[#0d121f] text-zinc-400 font-bold uppercase tracking-widest text-[10px]">
+          Status: Active
+        </Button>
+        <Button variant="outline" className="h-12 border-white/5 bg-[#0d121f] text-zinc-400 font-bold uppercase tracking-widest text-[10px]">
+          Sort: Newest
+        </Button>
+      </div>
+
+      <Card className="bg-[#0d121f] border-white/5 shadow-2xl shadow-black/50 overflow-hidden">
+        <Table>
+          <TableHeader>
+            <TableRow className="border-white/5 hover:bg-transparent">
+              <TableHead className="text-[11px] uppercase font-bold text-zinc-500 py-7 px-8 tracking-wider">Coupon Code</TableHead>
+              <TableHead className="text-[11px] uppercase font-bold text-zinc-500 py-7 px-6 tracking-wider">Discount</TableHead>
+              <TableHead className="text-[11px] uppercase font-bold text-zinc-500 py-7 px-6 tracking-wider text-center">Usage Count</TableHead>
+              <TableHead className="text-[11px] uppercase font-bold text-zinc-500 py-7 px-6 tracking-wider">Expiry Date</TableHead>
+              <TableHead className="text-[11px] uppercase font-bold text-zinc-500 py-7 px-6 tracking-wider">Status</TableHead>
+              <TableHead className="w-[80px] py-7 px-8"></TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {coupons.map((coupon) => (
+              <TableRow key={coupon.id} className="border-white/5 hover:bg-white/[0.02] transition-all group">
+                <TableCell className="py-6 px-8">
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-blue-600/10 rounded-lg flex items-center justify-center text-blue-500 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                      <Tag className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-black text-white group-hover:text-blue-400 transition-colors uppercase tracking-widest">{coupon.code}</p>
+                      <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-tighter mt-0.5">Created on {coupon.createdAt}</p>
+                    </div>
+                  </div>
+                </TableCell>
+                <TableCell className="py-6 px-6">
+                  <div className="flex items-center gap-2">
+                    <Zap className="w-4 h-4 text-amber-500" />
+                    <span className="text-sm font-extrabold text-white">{coupon.discount} OFF</span>
+                  </div>
+                </TableCell>
+                <TableCell className="py-6 px-6 text-center">
+                  <span className="text-sm font-bold text-zinc-400 group-hover:text-white transition-colors">45 / 100</span>
+                </TableCell>
+                <TableCell className="py-6 px-6">
+                  <div className="flex items-center gap-2 text-zinc-400">
+                    <Calendar className="w-3.5 h-3.5" />
+                    <span className="text-xs font-bold uppercase tracking-tight">{coupon.expiry}</span>
+                  </div>
+                </TableCell>
+                <TableCell className="py-6 px-6">
+                  <Badge className={cn(
+                    "text-[10px] font-black px-2.5 py-0.5 border-none",
+                    coupon.status === 'active' ? "bg-emerald-500/10 text-emerald-500" : "bg-zinc-500/10 text-zinc-500"
+                  )}>
+                    {coupon.status.toUpperCase()}
+                  </Badge>
+                </TableCell>
+                <TableCell className="py-6 px-8 text-right">
+                  <Button variant="ghost" size="icon" className="h-9 w-9 text-zinc-600 hover:text-white">
+                    <MoreVertical className="w-4 h-4" />
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </Card>
+    </div>
+  );
+}
