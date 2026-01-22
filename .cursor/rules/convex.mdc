@@ -1,0 +1,53 @@
+# Convex Development Rules
+
+## General Guidelines
+
+- Always use TypeScript for Convex functions
+- Define schemas in `convex/schema.ts` with proper validation
+- Use `v.` validators from "convex/values" for all schema fields
+- Export functions with `query`, `mutation`, or `action` from Convex
+- Use `ctx.db` for database operations within Convex functions
+
+## Schema Definition
+
+- Define all tables in a single `convex/schema.ts` file
+- Use `defineSchema` and `defineTable` from "convex/server"
+- Add indexes for fields that will be queried frequently
+- Use `v.id("tableName")` for references to other tables
+
+## Queries
+
+- Use `query` from "convex/server" for read operations
+- Queries can access `ctx.db` and `ctx.auth`
+- Always handle the case where data might be null/undefined
+- Use indexes when filtering data for performance
+
+## Mutations
+
+- Use `mutation` from "convex/server" for write operations
+- Mutations can insert, update, or delete records
+- Validate all input data using validators
+- Return the created/updated record ID when applicable
+
+## Frontend Integration
+
+- Use `useQuery` hook for fetching data (automatically reactive)
+- Use `useMutation` hook for data modifications
+- Import from `convex/react` for React hooks
+- Wrap the app with `ConvexProvider` at the root
+- Use `api` object from `convex/_generated/api` for type-safe function calls
+
+## File Storage
+
+- Use Convex file storage for images and documents
+- Generate upload URLs with mutations
+- Store file storage IDs in your database tables
+- Use file URLs for rendering in the UI
+
+## Best Practices
+
+- Keep functions small and focused on single responsibilities
+- Use consistent naming: `list`, `get`, `create`, `update`, `delete`
+- Handle errors gracefully and return meaningful messages
+- Use optimistic updates for better UX
+- Leverage real-time subscriptions for live updates

@@ -23,6 +23,13 @@ export interface Product extends BaseItem {
   status: 'In Stock' | 'Low Stock' | 'Out of Stock';
   image: string;
   sku: string;
+  brand?: string;
+  collection?: string;
+  modelNumber?: string;
+  storage?: string[];
+  sizes?: string[];
+  colors?: string[];
+  features?: string[]; // Keeping features for potentially other tech specs
 }
 
 export interface Order extends BaseItem {
@@ -66,6 +73,31 @@ interface AdminStore {
   setCoupons: (coupons: Coupon[]) => void;
   setCategories: (categories: Category[]) => void;
   setBanners: (banners: Banner[]) => void;
+
+  // CRUD Actions
+  addUser: (user: User) => void;
+  updateUser: (id: string, updates: Partial<User>) => void;
+  deleteUser: (id: string) => void;
+
+  addProduct: (product: Product) => void;
+  updateProduct: (id: string, updates: Partial<Product>) => void;
+  deleteProduct: (id: string) => void;
+
+  addOrder: (order: Order) => void;
+  updateOrder: (id: string, updates: Partial<Order>) => void;
+  deleteOrder: (id: string) => void;
+
+  addCoupon: (coupon: Coupon) => void;
+  updateCoupon: (id: string, updates: Partial<Coupon>) => void;
+  deleteCoupon: (id: string) => void;
+
+  addCategory: (category: Category) => void;
+  updateCategory: (id: string, updates: Partial<Category>) => void;
+  deleteCategory: (id: string) => void;
+
+  addBanner: (banner: Banner) => void;
+  updateBanner: (id: string, updates: Partial<Banner>) => void;
+  deleteBanner: (id: string) => void;
 }
 
 export const useAdminStore = create<AdminStore>()(
@@ -76,7 +108,6 @@ export const useAdminStore = create<AdminStore>()(
         { id: '2', name: 'Sarah Chen', email: 'sarah@example.com', role: 'Manager', status: 'active', createdAt: '2024-05-23' },
         { id: '3', name: 'Michael Jordan', email: 'mj@example.com', role: 'User', status: 'active', createdAt: '2024-05-22' },
         { id: '4', name: 'Emma Watson', email: 'emma@example.com', role: 'User', status: 'inactive', createdAt: '2024-05-21' },
-        { id: '5', name: 'Liam Neeson', email: 'liam@example.com', role: 'User', status: 'active', createdAt: '2024-05-20' },
       ],
       products: [
         { id: '1', name: 'iPhone 15 Pro Max', category: 'Electronics', price: 1199, stock: 45, status: 'In Stock', sku: 'IP15PM-BLK', image: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=100&q=80', createdAt: '2024-01-10' },
@@ -101,12 +132,62 @@ export const useAdminStore = create<AdminStore>()(
         { id: '1', title: 'Summer Collection', status: 'active', image: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&q=80', createdAt: '2024-05-01' },
       ],
       
-      setUsers: (users) => set({ users }),
-      setProducts: (products) => set({ products }),
-      setOrders: (orders) => set({ orders }),
-      setCoupons: (coupons) => set({ coupons }),
-      setCategories: (categories) => set({ categories }),
-      setBanners: (banners) => set({ banners }),
+      // Basic Setters
+      setUsers: (users: User[]) => set({ users }),
+      setProducts: (products: Product[]) => set({ products }),
+      setOrders: (orders: Order[]) => set({ orders }),
+      setCoupons: (coupons: Coupon[]) => set({ coupons }),
+      setCategories: (categories: Category[]) => set({ categories }),
+      setBanners: (banners: Banner[]) => set({ banners }),
+
+      // CRUD Actions
+      addUser: (user: User) => set((state) => ({ users: [user, ...state.users] })),
+      updateUser: (id: string, updates: Partial<User>) => set((state) => ({
+        users: state.users.map((u) => u.id === id ? { ...u, ...updates } : u)
+      })),
+      deleteUser: (id: string) => set((state) => ({
+        users: state.users.filter((u) => u.id !== id)
+      })),
+
+      addProduct: (product: Product) => set((state) => ({ products: [product, ...state.products] })),
+      updateProduct: (id: string, updates: Partial<Product>) => set((state) => ({
+        products: state.products.map((p) => p.id === id ? { ...p, ...updates } : p)
+      })),
+      deleteProduct: (id: string) => set((state) => ({
+        products: state.products.filter((p) => p.id !== id)
+      })),
+
+      addOrder: (order: Order) => set((state) => ({ orders: [order, ...state.orders] })),
+      updateOrder: (id: string, updates: Partial<Order>) => set((state) => ({
+        orders: state.orders.map((o) => o.id === id ? { ...o, ...updates } : o)
+      })),
+      deleteOrder: (id: string) => set((state) => ({
+        orders: state.orders.filter((o) => o.id !== id)
+      })),
+
+      addCoupon: (coupon: Coupon) => set((state) => ({ coupons: [coupon, ...state.coupons] })),
+      updateCoupon: (id: string, updates: Partial<Coupon>) => set((state) => ({
+        coupons: state.coupons.map((c) => c.id === id ? { ...c, ...updates } : c)
+      })),
+      deleteCoupon: (id: string) => set((state) => ({
+        coupons: state.coupons.filter((c) => c.id !== id)
+      })),
+
+      addCategory: (category: Category) => set((state) => ({ categories: [category, ...state.categories] })),
+      updateCategory: (id: string, updates: Partial<Category>) => set((state) => ({
+        categories: state.categories.map((c) => c.id === id ? { ...c, ...updates } : c)
+      })),
+      deleteCategory: (id: string) => set((state) => ({
+        categories: state.categories.filter((c) => c.id !== id)
+      })),
+
+      addBanner: (banner: Banner) => set((state) => ({ banners: [banner, ...state.banners] })),
+      updateBanner: (id: string, updates: Partial<Banner>) => set((state) => ({
+        banners: state.banners.map((b) => b.id === id ? { ...b, ...updates } : b)
+      })),
+      deleteBanner: (id: string) => set((state) => ({
+        banners: state.banners.filter((b) => b.id !== id)
+      })),
     }),
     {
       name: 'admin-storage',
