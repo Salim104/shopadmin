@@ -19,124 +19,160 @@ import { Input } from "@/components/shared/ui/input";
 import { Badge } from "@/components/shared/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/shared/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/shared/ui/tabs";
+import { Switch } from "@/components/shared/ui/switch";
+import { cn } from "@/lib/utils";
 
 export default function SettingsPage() {
   return (
-    <div className="space-y-10 animate-in fade-in duration-700 max-w-5xl mx-auto pb-10">
+    <div className="space-y-8 animate-in fade-in duration-500 max-w-5xl mx-auto pb-10">
       <div className="flex items-center justify-between">
         <div className="flex flex-col gap-1">
-          <h1 className="text-4xl font-black text-white tracking-tighter uppercase">Settings</h1>
-          <p className="text-zinc-500 font-medium">Manage your account settings and store preferences.</p>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">Settings</h1>
+          <p className="text-muted-foreground font-medium">Manage your account settings and store preferences.</p>
         </div>
-        <Button className="bg-blue-600 hover:bg-blue-700 text-white shadow-lg shadow-blue-500/20 px-8 font-black uppercase tracking-widest text-xs h-12">
+        <Button className="shadow-lg shadow-primary/20 hover:shadow-primary/30 transition-shadow">
           <Save className="w-4 h-4 mr-2" /> Save Changes
         </Button>
       </div>
 
       <Tabs defaultValue="profile" className="w-full">
-        <TabsList className="bg-[#0d121f] border border-white/5 p-1 h-14 mb-8">
-          <TabsTrigger value="profile" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white h-full px-8 text-xs font-black uppercase tracking-widest text-zinc-500">
+        <TabsList className="bg-muted p-1 h-12 mb-8 w-full justify-start rounded-lg overflow-x-auto">
+          <TabsTrigger value="profile" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm h-full px-6 text-sm font-medium">
             <User className="w-4 h-4 mr-2" /> Profile
           </TabsTrigger>
-          <TabsTrigger value="notifications" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white h-full px-8 text-xs font-black uppercase tracking-widest text-zinc-500">
+          <TabsTrigger value="notifications" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm h-full px-6 text-sm font-medium">
             <Bell className="w-4 h-4 mr-2" /> Notifications
           </TabsTrigger>
-          <TabsTrigger value="security" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white h-full px-8 text-xs font-black uppercase tracking-widest text-zinc-500">
+          <TabsTrigger value="security" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm h-full px-6 text-sm font-medium">
             <Lock className="w-4 h-4 mr-2" /> Security
           </TabsTrigger>
-          <TabsTrigger value="billing" className="data-[state=active]:bg-blue-600 data-[state=active]:text-white h-full px-8 text-xs font-black uppercase tracking-widest text-zinc-500">
+          <TabsTrigger value="billing" className="data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm h-full px-6 text-sm font-medium">
             <CreditCard className="w-4 h-4 mr-2" /> Billing
           </TabsTrigger>
         </TabsList>
 
-        <TabsContent value="profile" className="space-y-8 animate-in slide-in-from-bottom-2 duration-500">
-          <Card className="bg-[#0d121f] border-white/5 p-10 overflow-hidden relative">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600/5 blur-[100px] -mr-32 -mt-32" />
-            <div className="flex flex-col md:flex-row items-center gap-10 relative z-10">
+        <TabsContent value="profile" className="space-y-6 animate-in slide-in-from-bottom-2 duration-500">
+          <Card className="bg-card border-border overflow-hidden relative shadow-sm">
+             {/* Abstract background decorative element */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 blur-[100px] -mr-32 -mt-32 pointer-events-none" />
+            <CardContent className="p-8 flex flex-col md:flex-row items-center gap-8 relative z-10">
               <div className="relative group cursor-pointer">
-                <Avatar className="w-32 h-32 border-4 border-blue-600/20 ring-4 ring-white/5">
-                  <AvatarImage src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff&size=200" />
-                  <AvatarFallback className="text-4xl font-black">AU</AvatarFallback>
+                <Avatar className="w-32 h-32 border-4 border-card ring-4 ring-muted/50">
+                  <AvatarImage src="https://ui-avatars.com/api/?name=Admin+User&background=random&color=fff&size=200" />
+                  <AvatarFallback className="text-4xl font-bold">AU</AvatarFallback>
                 </Avatar>
                 <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                   <Camera className="w-8 h-8 text-white" />
                 </div>
               </div>
               <div className="flex-1 text-center md:text-left">
-                <h3 className="text-3xl font-black text-white uppercase tracking-tight">Admin User</h3>
-                <p className="text-zinc-500 font-bold tracking-widest mt-1 uppercase text-xs">Super Administrator • San Francisco, CA</p>
-                <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-6">
-                  <Badge className="bg-blue-600/10 text-blue-500 border-none font-black px-4 py-1.5 uppercase text-[10px] tracking-widest">Active</Badge>
-                  <Badge className="bg-emerald-600/10 text-emerald-500 border-none font-black px-4 py-1.5 uppercase text-[10px] tracking-widest">Verified</Badge>
+                <h3 className="text-2xl font-bold text-foreground">Admin User</h3>
+                <p className="text-muted-foreground font-medium mt-1">Super Administrator • San Francisco, CA</p>
+                <div className="flex flex-wrap justify-center md:justify-start gap-2 mt-4">
+                  <Badge variant="secondary" className="bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 border-0">Active</Badge>
+                  <Badge variant="secondary" className="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 border-0">Verified</Badge>
                 </div>
               </div>
-            </div>
+            </CardContent>
           </Card>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <Card className="bg-[#0d121f] border-white/5 p-8">
-              <h3 className="text-sm font-black text-white uppercase tracking-widest mb-8 flex items-center gap-2">
-                <User className="w-4 h-4 text-blue-500" /> Personal Info
-              </h3>
-              <div className="space-y-6">
+          <div className="grid md:grid-cols-2 gap-6">
+            <Card className="bg-card border-border shadow-sm">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-lg font-semibold text-foreground">
+                  <User className="w-4 h-4 text-primary" /> Personal Info
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-1">Full Name</label>
-                  <Input defaultValue="Admin User" className="h-12 bg-white/5 border-white/5 text-sm font-bold focus-visible:ring-blue-500/30" />
-                </div>
-                <div className="space-y-2">                  <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-1">Email Address</label>
-                  <Input defaultValue="admin@lumina-dash.com" className="h-12 bg-white/5 border-white/5 text-sm font-bold focus-visible:ring-blue-500/30" />
+                  <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Full Name</label>
+                  <Input defaultValue="Admin User" className="bg-muted/30 border-input focus-visible:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-1">Phone Number</label>
-                  <Input defaultValue="+1 (555) 000-0000" className="h-12 bg-white/5 border-white/5 text-sm font-bold focus-visible:ring-blue-500/30" />
+                  <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Email Address</label>
+                  <Input defaultValue="admin@lumina-dash.com" className="bg-muted/30 border-input focus-visible:ring-primary/20" />
                 </div>
-              </div>
+                <div className="space-y-2">
+                  <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Phone Number</label>
+                  <Input defaultValue="+1 (555) 000-0000" className="bg-muted/30 border-input focus-visible:ring-primary/20" />
+                </div>
+              </CardContent>
             </Card>
 
-            <Card className="bg-[#0d121f] border-white/5 p-8">
-              <h3 className="text-sm font-black text-white uppercase tracking-widest mb-8 flex items-center gap-2">
-                <Globe className="w-4 h-4 text-emerald-500" /> Regional Settings
-              </h3>
-              <div className="space-y-6">
+            <Card className="bg-card border-border shadow-sm">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-lg font-semibold text-foreground">
+                   <Globe className="w-4 h-4 text-emerald-500" /> Regional Settings
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-1">Language</label>
-                  <Input defaultValue="English (US)" className="h-12 bg-white/5 border-white/5 text-sm font-bold focus-visible:ring-blue-500/30" />
+                  <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Language</label>
+                  <Input defaultValue="English (US)" className="bg-muted/30 border-input focus-visible:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-1">Time Zone</label>
-                  <Input defaultValue="Pacific Time (PT)" className="h-12 bg-white/5 border-white/5 text-sm font-bold focus-visible:ring-blue-500/30" />
+                  <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Time Zone</label>
+                  <Input defaultValue="Pacific Time (PT)" className="bg-muted/30 border-input focus-visible:ring-primary/20" />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest px-1">Currency</label>
-                  <Input defaultValue="USD ($)" className="h-12 bg-white/5 border-white/5 text-sm font-bold focus-visible:ring-blue-500/30" />
+                  <label className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Currency</label>
+                  <Input defaultValue="USD ($)" className="bg-muted/30 border-input focus-visible:ring-primary/20" />
                 </div>
-              </div>
+              </CardContent>
             </Card>
           </div>
         </TabsContent>
 
         <TabsContent value="notifications" className="animate-in fade-in duration-500">
-           <Card className="bg-[#0d121f] border-white/5 p-8">
-              <h3 className="text-xl font-black text-white uppercase tracking-tight mb-8">Notification Preferences</h3>
-              <p className="text-zinc-500 font-bold mb-8 uppercase tracking-widest text-[10px]">Customize how you want to be alerted for store activities.</p>
-              <div className="space-y-6">
+           <Card className="bg-card border-border shadow-sm">
+              <CardHeader>
+                <CardTitle className="text-xl font-bold text-foreground">Notification Preferences</CardTitle>
+                <CardDescription className="text-muted-foreground">Customize how you want to be alerted for store activities.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
                 {[
-                  { title: 'Email Notifications', desc: 'Receive daily sales summaries and alerts.' },
-                  { title: 'SMS Alerts', desc: 'Critical stock alerts and security warnings.' },
-                  { title: 'Push Notifications', desc: 'Real-time order and user activity alerts.' },
+                  { title: 'Email Notifications', desc: 'Receive daily sales summaries and alerts.', defaultChecked: true },
+                  { title: 'SMS Alerts', desc: 'Critical stock alerts and security warnings.', defaultChecked: false },
+                  { title: 'Push Notifications', desc: 'Real-time order and user activity alerts.', defaultChecked: true },
                 ].map((item, i) => (
-                  <div key={i} className="flex items-center justify-between p-6 bg-white/5 rounded-2xl border border-white/5 hover:border-blue-500/30 transition-all cursor-pointer group">
-                    <div>
-                      <h4 className="text-sm font-black text-white uppercase tracking-widest group-hover:text-blue-400 transition-colors">{item.title}</h4>
-                      <p className="text-xs text-zinc-500 font-bold mt-1">{item.desc}</p>
+                  <div key={i} className="flex items-center justify-between p-4 rounded-lg border border-border bg-muted/20 hover:bg-muted/40 transition-colors">
+                    <div className="space-y-0.5">
+                      <h4 className="text-sm font-medium text-foreground">{item.title}</h4>
+                      <p className="text-xs text-muted-foreground">{item.desc}</p>
                     </div>
-                    <div className="w-12 h-6 bg-blue-600 rounded-full relative">
-                      <div className="absolute right-1 top-1 w-4 h-4 bg-white rounded-full" />
-                    </div>
+                    <Switch defaultChecked={item.defaultChecked} />
                   </div>
                 ))}
-              </div>
+              </CardContent>
            </Card>
+        </TabsContent>
+
+        <TabsContent value="security" className="animate-in fade-in duration-500">
+             <Card className="bg-card border-border shadow-sm">
+                <CardHeader>
+                    <CardTitle className="text-foreground">Security Settings</CardTitle>
+                    <CardDescription className="text-muted-foreground">Manage your password and 2FA settings.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="text-sm text-muted-foreground bg-muted/20 p-4 rounded-lg border border-border">
+                        Security settings are currently managed through your identity provider.
+                    </div>
+                </CardContent>
+             </Card>
+        </TabsContent>
+
+        <TabsContent value="billing" className="animate-in fade-in duration-500">
+             <Card className="bg-card border-border shadow-sm">
+                <CardHeader>
+                    <CardTitle className="text-foreground">Billing & Plans</CardTitle>
+                    <CardDescription className="text-muted-foreground">Manage your subscription and payment methods.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <div className="text-sm text-muted-foreground bg-muted/20 p-4 rounded-lg border border-border">
+                        Billing information is managed via the billing portal.
+                    </div>
+                </CardContent>
+             </Card>
         </TabsContent>
       </Tabs>
     </div>

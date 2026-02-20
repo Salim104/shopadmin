@@ -29,7 +29,7 @@ export default function DashboardPage() {
   const users = useQuery(api.users.list);
 
   if (!products || !orders || !users) {
-    return <div className="text-white">Loading dashboard...</div>;
+    return <div className="text-muted-foreground p-8 animate-pulse">Loading dashboard...</div>;
   }
 
   const totalRevenue = orders.reduce((acc, order) => acc + order.amount, 0);
@@ -44,10 +44,10 @@ export default function DashboardPage() {
   const inventoryAlerts = products.filter(p => p.stock < 10);
 
   return (
-    <div className="space-y-10 animate-in fade-in duration-500">
+    <div className="space-y-8 animate-in fade-in duration-500 pb-10">
       <div className="flex flex-col gap-1">
-        <h1 className="text-4xl font-bold text-white tracking-tight">Welcome back, Admin</h1>
-        <p className="text-zinc-500 font-medium">Here&apos;s what&apos;s happening today.</p>
+        <h1 className="text-3xl font-bold tracking-tight text-foreground">Overview</h1>
+        <p className="text-muted-foreground font-medium">Here&apos;s what&apos;s happening with your store today.</p>
       </div>
 
       {/* Stats Cards Row */}
@@ -57,78 +57,84 @@ export default function DashboardPage() {
           value={`$${totalRevenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} 
           change="+20.1%" 
           icon={Wallet}
-          color="blue"
+          variant="default"
         />
         <HeaderStatsCard 
           title="Total Sales" 
           value={totalSales.toLocaleString()} 
           change="+15%" 
           icon={BadgeDollarSign}
-          color="green"
+          variant="success"
         />
         <HeaderStatsCard 
           title="Total Orders" 
           value={orders.length.toLocaleString()} 
           change="+5%" 
           icon={ShoppingCart}
-          color="amber"
+          variant="warning"
         />
         <HeaderStatsCard 
           title="Total Products" 
           value={totalProducts.toLocaleString()} 
           change="+2%" 
           icon={Package}
-          color="purple"
+          variant="info"
         />
       </div>
 
       {/* Charts Row */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-2">
-        <Card className="bg-[#0d121f] border-white/5 p-6 shadow-2xl shadow-black/50">
-          <div className="flex items-center justify-between mb-2">
-            <div>
-              <h3 className="text-xl font-bold text-white">Revenue Overview</h3>
-              <p className="text-sm text-zinc-500">Last 6 Months performance</p>
+        <Card className="shadow-sm border-border bg-card">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div className="space-y-1">
+              <CardTitle className="text-base font-semibold">Revenue Overview</CardTitle>
+              <CardDescription>Last 6 Months performance</CardDescription>
             </div>
             <div className="text-right">
-              <p className="text-2xl font-bold text-white">${(totalRevenue / 1000).toFixed(1)}k</p>
+              <p className="text-2xl font-bold tracking-tight">${(totalRevenue / 1000).toFixed(1)}k</p>
               <p className="text-xs text-emerald-500 font-medium">+12% from last period</p>
             </div>
-          </div>
-          <RevenueOverview />
+          </CardHeader>
+          <CardContent>
+            <RevenueOverview />
+          </CardContent>
         </Card>
 
-        <Card className="bg-[#0d121f] border-white/5 p-6 shadow-2xl shadow-black/50">
-          <div className="flex items-center justify-between mb-2">
-            <div>
-              <h3 className="text-xl font-bold text-white">Product Performance</h3>
-              <p className="text-sm text-zinc-500">Sales by category (30 Days)</p>
+        <Card className="shadow-sm border-border bg-card">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <div className="space-y-1">
+              <CardTitle className="text-base font-semibold">Product Performance</CardTitle>
+              <CardDescription>Sales by category (30 Days)</CardDescription>
             </div>
             <div className="text-right">
-              <p className="text-2xl font-bold text-white">{(totalSales / 1000).toFixed(1)}k</p>
+              <p className="text-2xl font-bold tracking-tight">{(totalSales / 1000).toFixed(1)}k</p>
               <p className="text-xs text-emerald-500 font-medium">+8% growth</p>
             </div>
-          </div>
-          <ProductPerformance />
+          </CardHeader>
+          <CardContent>
+            <ProductPerformance />
+          </CardContent>
         </Card>
       </div>
 
       {/* Bottom Row: Recent Orders & Inventory Alerts */}
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Recent Orders */}
-        <Card className="lg:col-span-2 bg-[#0d121f] border-white/5 shadow-2xl shadow-black/50 overflow-hidden">
-          <CardHeader className="flex flex-row items-center justify-between px-8 py-6">
-            <h3 className="text-xl font-bold text-white">Recent Orders</h3>
-            <Link href="/admin/orders" className="text-blue-500 hover:text-blue-400 text-sm font-bold tracking-tight">View All Orders</Link>
+        <Card className="lg:col-span-2 shadow-sm border-border bg-card overflow-hidden flex flex-col">
+          <CardHeader className="flex flex-row items-center justify-between px-6 py-5 border-b border-border">
+            <CardTitle className="text-lg font-semibold">Recent Orders</CardTitle>
+            <Button variant="ghost" size="sm" asChild className="text-primary hover:text-primary/80 font-medium">
+              <Link href="/admin/orders">View All Orders</Link>
+            </Button>
           </CardHeader>
-          <div className="px-4 pb-4">
+          <div className="p-0 flex-1">
             <Table>
               <TableHeader>
-                <TableRow className="border-white/5 hover:bg-transparent">
-                  <TableHead className="text-[10px] uppercase font-bold text-zinc-500 px-4">Order ID</TableHead>
-                  <TableHead className="text-[10px] uppercase font-bold text-zinc-500 px-4">Customer</TableHead>
-                  <TableHead className="text-[10px] uppercase font-bold text-zinc-500 px-4">Amount</TableHead>
-                  <TableHead className="text-[10px] uppercase font-bold text-zinc-500 px-4">Status</TableHead>
+                <TableRow className="border-border hover:bg-transparent">
+                  <TableHead className="w-[100px] text-xs font-semibold text-muted-foreground uppercase pl-6">Order ID</TableHead>
+                  <TableHead className="text-xs font-semibold text-muted-foreground uppercase">Customer</TableHead>
+                  <TableHead className="text-xs font-semibold text-muted-foreground uppercase">Amount</TableHead>
+                  <TableHead className="text-xs font-semibold text-muted-foreground uppercase">Status</TableHead>
                   <TableHead className="w-[50px]"></TableHead>
                 </TableRow>
               </TableHeader>
@@ -148,96 +154,120 @@ export default function DashboardPage() {
         </Card>
 
         {/* Inventory Alerts */}
-        <Card className="bg-[#0d121f] border-white/5 shadow-2xl shadow-black/50 p-6 flex flex-col">
-          <div className="flex items-center gap-2 mb-8">
-            <AlertTriangle className="w-5 h-5 text-amber-500" />
-            <h3 className="text-xl font-bold text-white">Inventory Alerts</h3>
-          </div>
-          <div className="space-y-6 flex-1">
-            {inventoryAlerts.length === 0 ? (
-              <p className="text-zinc-500 text-sm italic">No inventory alerts.</p>
-            ) : (
-              inventoryAlerts.map((product) => (
-                 <AlertItem 
-                    key={product._id} 
-                    count={product.sku.substring(0, 2)} 
-                    name={product.name} 
-                    status={product.stock === 0 ? "Out of stock" : `Only ${product.stock} left`}
-                  />
-              ))
-            )}
-          </div>
+        <Card className="shadow-sm border-border bg-card flex flex-col h-full">
+          <CardHeader className="px-6 py-5 border-b border-border">
+            <div className="flex items-center gap-2">
+              <AlertTriangle className="w-5 h-5 text-amber-500" />
+              <CardTitle className="text-lg font-semibold">Inventory Alerts</CardTitle>
+            </div>
+          </CardHeader>
+          <CardContent className="p-6 flex-1 overflow-y-auto max-h-[400px]">
+            <div className="space-y-4">
+              {inventoryAlerts.length === 0 ? (
+                <div className="flex flex-col items-center justify-center py-8 text-center text-muted-foreground/70">
+                  <Package className="w-12 h-12 mb-3 opacity-20" />
+                  <p className="text-sm">Everything is in stock.</p>
+                </div>
+              ) : (
+                inventoryAlerts.map((product) => (
+                   <AlertItem 
+                      key={product._id} 
+                      count={product.sku.substring(0, 2)} 
+                      name={product.name} 
+                      status={product.stock === 0 ? "Out of stock" : `Only ${product.stock} left`}
+                    />
+                ))
+              )}
+            </div>
+          </CardContent>
         </Card>
       </div>
     </div>
   );
 }
 
-function HeaderStatsCard({ title, value, change, icon: Icon, color }: any) {
-  const colorMap: any = {
-    blue: "bg-blue-600/20 text-blue-500",
-    green: "bg-emerald-600/20 text-emerald-500",
-    amber: "bg-amber-600/20 text-amber-500",
-    purple: "bg-purple-600/20 text-purple-500",
+function HeaderStatsCard({ title, value, change, icon: Icon, variant = "default" }: any) {
+  const variants: any = {
+    default: "text-blue-500 bg-blue-500/10",
+    success: "text-emerald-500 bg-emerald-500/10",
+    warning: "text-amber-500 bg-amber-500/10",
+    info: "text-purple-500 bg-purple-500/10",
   };
+
   return (
-    <Card className="bg-[#0d121f] border-white/5 p-6 shadow-xl shadow-black/20 group hover:border-blue-500/30 transition-all duration-300">
-      <div className="flex items-start justify-between mb-4">
-        <div className={cn("p-2.5 rounded-lg", colorMap[color])}>
-          <Icon className="w-6 h-6" />
+    <Card className="shadow-sm border-border bg-card hover:shadow-md transition-shadow duration-200">
+      <CardContent className="p-6">
+        <div className="flex items-center justify-between space-y-0 pb-2">
+          <p className="text-sm font-medium text-muted-foreground uppercase tracking-wide">{title}</p>
+          <div className={cn("p-2 rounded-full", variants[variant] || variants.default)}>
+            <Icon className="w-4 h-4" />
+          </div>
         </div>
-        <div className="flex items-center gap-1 text-emerald-500 font-bold text-xs">
-          {change} <TrendingUp className="w-3 h-3" />
+        <div className="flex flex-col gap-1 mt-2">
+          <div className="text-2xl font-bold tracking-tight text-foreground">{value}</div>
+          <div className="flex items-center text-xs text-emerald-500 font-medium">
+            {change} <TrendingUp className="w-3 h-3 ml-1" />
+            <span className="text-muted-foreground ml-1 font-normal">from last month</span>
+          </div>
         </div>
-      </div>
-      <div>
-        <p className="text-zinc-500 text-xs font-bold uppercase tracking-wider mb-1">{title}</p>
-        <p className="text-3xl font-extrabold text-white tracking-tight">{value}</p>
-      </div>
+      </CardContent>
     </Card>
   );
 }
 
 function OrderRow({ id, customer, amount, status }: any) {
   return (
-    <TableRow className="border-white/5 hover:bg-white/[0.03] transition-colors group">
-      <TableCell className="px-4 py-4 font-bold text-white group-hover:text-blue-400 transition-colors uppercase text-sm tracking-tight">{id}</TableCell>
-      <TableCell className="px-4 py-4 text-zinc-400 font-medium text-sm">{customer}</TableCell>
-      <TableCell className="px-4 py-4 text-white font-extrabold text-sm">{amount}</TableCell>
-      <TableCell className="px-4 py-4">
+    <TableRow className="group border-border hover:bg-muted/30 transition-colors">
+      <TableCell className="pl-6 font-medium text-foreground text-sm">{id}</TableCell>
+      <TableCell className="text-muted-foreground text-sm">{customer}</TableCell>
+      <TableCell className="font-semibold text-foreground text-sm">{amount}</TableCell>
+      <TableCell>
         <Badge 
+          variant="secondary"
           className={cn(
-            "text-[10px] font-bold px-2 py-0.5 border-none",
-            status === 'SHIPPED' ? "bg-emerald-500/10 text-emerald-500" : 
-            status === 'PENDING' ? "bg-amber-500/10 text-amber-500" : 
-            "bg-rose-500/10 text-rose-500"
+            "text-[10px] font-semibold px-2.5 py-0.5 pointer-events-none",
+            status === 'SHIPPED' ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : 
+            status === 'PENDING' ? "bg-amber-500/10 text-amber-600 dark:text-amber-400" : 
+            "bg-rose-500/10 text-rose-600 dark:text-rose-400"
           )}
         >
           {status}
         </Badge>
       </TableCell>
-      <TableCell className="px-4 py-4 text-right">
-        <Button variant="ghost" size="icon" className="h-8 w-8 text-zinc-600 group-hover:text-white"><MoreVertical className="w-4 h-4" /></Button>
+      <TableCell className="text-right pr-6">
+        <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground hover:text-foreground">
+          <MoreVertical className="w-4 h-4" />
+        </Button>
       </TableCell>
     </TableRow>
   );
 }
 
 function AlertItem({ count, name, status }: any) {
+  const isOutOfStock = status === 'Out of stock';
+  
   return (
-    <div className="flex items-center gap-4 group cursor-pointer">
-      <div className="w-12 h-12 bg-zinc-800/50 rounded-lg flex items-center justify-center text-sm font-bold text-zinc-400 border border-white/5 group-hover:border-blue-500/50 group-hover:text-white transition-all">
+    <div className="flex items-center gap-4 group p-2 -mx-2 rounded-lg hover:bg-muted/30 transition-colors cursor-pointer">
+      <div className={cn(
+        "w-10 h-10 rounded-lg flex items-center justify-center text-xs font-bold border shrink-0 transition-colors",
+        isOutOfStock 
+          ? "bg-rose-500/10 text-rose-500 border-rose-500/20" 
+          : "bg-amber-500/10 text-amber-500 border-amber-500/20"
+      )}>
         {count}
       </div>
-      <div className="flex-1">
-        <p className="text-sm font-bold text-white group-hover:text-blue-400 transition-colors">{name}</p>
+      <div className="flex-1 min-w-0">
+        <p className="text-sm font-medium text-foreground truncate">{name}</p>
         <p className={cn(
           "text-xs font-medium",
-          status === 'Out of stock' ? "text-rose-500" : "text-amber-500"
+          isOutOfStock ? "text-rose-500" : "text-amber-500"
         )}>
           {status}
         </p>
       </div>
+      <Button variant="ghost" size="icon" className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity">
+        <MoreVertical className="w-3 h-3 text-muted-foreground" />
+      </Button>
     </div>
   );
 }

@@ -40,6 +40,7 @@ export const create = mutation({
       v.literal("Out of Stock")
     ),
     image: v.string(),
+    images: v.optional(v.array(v.string())),
     sku: v.string(),
     brand: v.optional(v.string()),
     collection: v.optional(v.string()),
@@ -72,6 +73,7 @@ export const update = mutation({
       )
     ),
     image: v.optional(v.string()),
+    images: v.optional(v.array(v.string())),
     sku: v.optional(v.string()),
     brand: v.optional(v.string()),
     collection: v.optional(v.string()),

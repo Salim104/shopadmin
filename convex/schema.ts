@@ -21,6 +21,7 @@ export default defineSchema({
       v.literal("Out of Stock")
     ),
     image: v.string(),
+    images: v.optional(v.array(v.string())),
     sku: v.string(),
     brand: v.optional(v.string()),
     collection: v.optional(v.string()),
